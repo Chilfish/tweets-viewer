@@ -1,7 +1,7 @@
 import type { FlatMediaItem } from '~/lib/media'
 import { VideoIcon } from 'lucide-react'
 import { memo, useState } from 'react'
-import { cn } from '~/lib/utils'
+import { cn, proxyMedia } from '~/lib/utils'
 
 interface MediaCardProps {
   item: FlatMediaItem
@@ -22,7 +22,7 @@ export const MediaCard = memo(({ item, onClick }: MediaCardProps) => {
     >
       {/* 图片/封面 —— 5E-3：加载中模糊占位，加载后清晰淡入（blur-up） */}
       <img
-        src={item.url}
+        src={proxyMedia(item.url)}
         alt="media"
         referrerPolicy="no-referrer"
         className={cn(

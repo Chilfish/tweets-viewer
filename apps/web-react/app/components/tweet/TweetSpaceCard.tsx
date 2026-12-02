@@ -8,7 +8,7 @@ import {
   formatSpaceListeners,
   resolveSpacePlaybackState,
 } from '~/lib/space'
-import { cn, proxyMedia } from '~/lib/utils'
+import { cn } from '~/lib/utils'
 
 interface TweetSpaceCardProps {
   tweet: EnrichedTweet
@@ -99,9 +99,7 @@ export function TweetSpaceCard({ tweet, className }: TweetSpaceCardProps) {
   const duration = formatSpaceDuration(space.durationMs)
   const listeners = `${formatSpaceListeners(space.listenersCount)} 人收听/回放`
   const date = formatSpaceDate(space.createdAt)
-  const avatarSrc = space.host.profile_image_url_https
-    ? proxyMedia(space.host.profile_image_url_https)
-    : ''
+  const avatarSrc = space.host.profile_image_url_https || ''
   // 经 resolveSpacePlaybackState 兜底：旧数据里的 space 没有 availability 字段
   const action = ACTION_BY_AVAILABILITY[resolveSpacePlaybackState(space)]
 

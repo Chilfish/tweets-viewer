@@ -2,7 +2,7 @@ import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 import { forwardRef, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { Skeleton } from '~/components/ui/skeleton'
-import { cn } from '~/lib/utils'
+import { cn, proxyMedia } from '~/lib/utils'
 
 // --- Types & Constants ---
 
@@ -79,7 +79,7 @@ export interface MediaImageProps extends React.ImgHTMLAttributes<HTMLImageElemen
 }
 
 const MediaImage = forwardRef<HTMLImageElement, MediaImageProps>(
-  ({ className, containerClassName, loadingFallback, errorFallback, onLoad, onError, alt, ...props }, ref) => {
+  ({ src, className, containerClassName, loadingFallback, errorFallback, onLoad, onError, alt, ...props }, ref) => {
     const [status, setStatus] = useState<MediaStatus>('loading')
     const imgRef = useRef<HTMLImageElement>(null)
 
@@ -112,6 +112,9 @@ const MediaImage = forwardRef<HTMLImageElement, MediaImageProps>(
     const isLoading = status === 'loading'
     const isError = status === 'error'
     const isSuccess = status === 'success'
+    const resolvedSrc = typeof src === 'string'
+      ? proxyMedia(src)
+      : src
 
     return (
       <div className={cn(
@@ -122,6 +125,7 @@ const MediaImage = forwardRef<HTMLImageElement, MediaImageProps>(
       >
         <img
           ref={mergedRef}
+          src={resolvedSrc}
           onLoad={handleLoad}
           onError={handleError}
           alt={alt}
@@ -154,6 +158,8 @@ export interface MediaVideoProps extends React.VideoHTMLAttributes<HTMLVideoElem
 
 const MediaVideo = forwardRef<HTMLVideoElement, MediaVideoProps>(
   ({
+    src,
+    poster,
     className,
     containerClassName,
     loadingFallback,
@@ -197,6 +203,12 @@ const MediaVideo = forwardRef<HTMLVideoElement, MediaVideoProps>(
     const isLoading = status === 'loading' && preload !== 'none'
     const isError = status === 'error'
     const isSuccess = status === 'success'
+    const resolvedSrc = typeof src === 'string'
+      ? proxyMedia(src)
+      : src
+    const resolvedPoster = typeof poster === 'string'
+      ? proxyMedia(poster)
+      : poster
 
     return (
       <div
@@ -209,6 +221,8 @@ const MediaVideo = forwardRef<HTMLVideoElement, MediaVideoProps>(
       >
         <video
           ref={mergedRef}
+          src={resolvedSrc}
+          poster={resolvedPoster}
           onLoadedData={handleLoadedData}
           onError={handleError}
           data-status={status}

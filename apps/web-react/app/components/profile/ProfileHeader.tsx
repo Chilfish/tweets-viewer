@@ -3,6 +3,7 @@ import { format } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import { BalloonIcon, CalendarDays, LinkIcon, MapPin } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar'
+import { proxyMedia } from '~/lib/utils'
 import { RichText } from '../RichText'
 import { ProfileHeaderSkeleton } from '../skeletons/profile'
 
@@ -33,7 +34,7 @@ export function ProfileHeader({ user, children }: ProfileHeaderProps) {
         {user.profileBanner
           ? (
               <img
-                src={user.profileBanner}
+                src={proxyMedia(user.profileBanner)}
                 alt={`${user.fullName} 的封面`}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover rounded-t"

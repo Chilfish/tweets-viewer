@@ -40,6 +40,6 @@
 
 与在线 BFF 不同，本项目是离线归档阅读器：
 
-- 没有媒体代理，`MediaImage` 直接用 `pbs.twimg.com` / `video.twimg.com` 原始 URL（全站 `referrer=no-referrer` 绕过防盗链）。
+- 媒体图片/视频统一走写死的代理：`proxyMedia()` 在绝对 http(s) URL 前拼 `https://proxy.chilfish.top/`（暂不做配置项）。统一出口是共享原语 `MediaImage` / `MediaVideo` / `AvatarImage`，因此推文媒体、头像、profile 横幅、Space/IG 头像、音乐封面等都自动代理；相对路径、本机地址（`LOCAL=1` 的本地桶）、data/blob 与已代理地址原样返回。直接使用原生 `<img>` 的少数位置（媒体墙缩略图、作者分隔头像、横幅、IG 音乐封面）显式调用 `proxyMedia()`。全站仍保留 `referrer=no-referrer` 兜底。
 - 没有截图导出、翻译、AI Vision，卡片组件只负责只读展示。
 - 没有读时回填：卡片解析在抓取入库时完成，旧数据重新抓取后自然升级。

@@ -1,17 +1,19 @@
 import type { MediaAnimatedGif, MediaDetails, MediaVideo } from '@tweets-viewer/tweet-types'
+import { proxyMedia } from '~/lib/utils'
 
+/** 推文媒体图片/视频封面的统一 URL 出口，统一走媒体代理。 */
 export function getMediaUrl(media: MediaDetails, size: 'small' | 'medium' | 'large'): string {
   const url = new URL(media.media_url_https)
   const extension = url.pathname.split('.').pop()
 
   if (!extension)
-    return media.media_url_https
+    return proxyMedia(media.media_url_https)
 
   url.pathname = url.pathname.replace(`.${extension}`, '')
   url.searchParams.set('format', extension)
   url.searchParams.set('name', size)
 
-  return url.toString()
+  return proxyMedia(url.toString())
 }
 
 export function getMp4Videos(media: MediaAnimatedGif | MediaVideo) {

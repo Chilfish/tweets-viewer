@@ -1,3 +1,5 @@
+import { proxyMedia } from '~/lib/utils'
+
 /** 全局视图（搜索/全量那年今日）里按作者分组的组头：头像 + 显示名 + @handle。 */
 export function UserDivider({
   userName,
@@ -12,7 +14,7 @@ export function UserDivider({
     <div className="mb-2 flex items-center gap-2 px-1">
       {avatarUrl && (
         <img
-          src={avatarUrl}
+          src={proxyMedia(avatarUrl)}
           alt=""
           referrerPolicy="no-referrer"
           className="size-5 rounded-full object-cover bg-muted"

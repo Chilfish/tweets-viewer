@@ -1,6 +1,6 @@
 import type React from 'react'
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar'
-import { cn } from '~/lib/utils'
+import { cn, proxyMedia } from '~/lib/utils'
 
 const AVATAR_GROUP_CUT
   = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 2 2\'%3E%3Ccircle cx=\'1\' cy=\'1\' r=\'1\'/%3E%3C/svg%3E")'
@@ -22,11 +22,16 @@ export function Avatar({
 }
 
 export function AvatarImage({
+  src,
   className,
   ...props
 }: AvatarPrimitive.Image.Props): React.ReactElement {
+  const resolvedSrc = typeof src === 'string'
+    ? proxyMedia(src)
+    : src
   return (
     <AvatarPrimitive.Image
+      src={resolvedSrc}
       className={cn(
         'absolute inset-0 z-10 size-full rounded-[inherit] object-cover data-error:invisible data-loading:invisible',
         className,

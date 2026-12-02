@@ -1,6 +1,6 @@
 import type { IGAudio } from '@tweets-viewer/shared'
 import { Disc3, Sparkles } from 'lucide-react'
-import { cn } from '~/lib/utils'
+import { cn, proxyMedia } from '~/lib/utils'
 
 interface IGMusicInfoProps {
   audio?: IGAudio | null
@@ -25,7 +25,7 @@ export function IGMusicInfo({ audio, className }: IGMusicInfoProps) {
       {cover_artwork_thumbnail_uri
         ? (
             <img
-              src={cover_artwork_thumbnail_uri}
+              src={proxyMedia(cover_artwork_thumbnail_uri)}
               alt=""
               referrerPolicy="no-referrer"
               className="size-7 rounded object-cover shrink-0"

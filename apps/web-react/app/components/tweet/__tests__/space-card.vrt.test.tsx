@@ -4,8 +4,8 @@ import { renderTarget, setTheme } from '~/test/vrt'
 import { fixtureSpaceDetails, makeTweet } from '~/test/vrt-fixtures'
 import { TweetSpaceCard } from '../TweetSpaceCard'
 
-// proxyMedia 会把内联 SVG data URL 包成 `https://proxy.chilfish.top/<dataURL>`，基线里会渲染成破图；
-// 视觉基线要求图片地址原样透传（与 tweet.vrt.test.tsx mock getMediaUrl 同理）—— 仅 mock 这一个函数
+// proxyMedia 只代理绝对 http(s) URL，fixture 的内联 SVG data URL 会原样透传；
+// 这里仍显式 mock 为恒等函数，避免将来代理规则变化时基线意外偏红。
 vi.mock('~/lib/utils', async (importOriginal) => {
   const actual = await importOriginal<typeof import('~/lib/utils')>()
   return {
