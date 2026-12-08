@@ -7,7 +7,7 @@ import { readTweetKeys } from './lib/tweet'
 import { getLocalCache } from './localCache'
 import { cacheDir, writeJson } from './utils'
 
-export const userId = 'ritsu_yumemita'
+export const userId = 'Ria_Yakushiji'
 
 const KEYS = readTweetKeys(env.TWEET_KEYS)
 const PROXY = process.env.TWEET_PROXY?.trim() || undefined
