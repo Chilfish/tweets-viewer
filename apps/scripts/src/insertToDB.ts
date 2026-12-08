@@ -1,13 +1,10 @@
 import type { EnrichedTweet, EnrichedUser } from '@tweets-viewer/tweet-types'
-import { neon } from '@neondatabase/serverless'
-import { createTweets, createUser, schema } from '@tweets-viewer/database'
-import { drizzle } from 'drizzle-orm/neon-http'
-import { env } from '../../../env.server'
+import { createTweets, createUser } from '@tweets-viewer/database'
 import { userId } from './common'
+import { getDb } from './lib/db'
 import { readJson } from './utils'
 
-const client = neon(env.DATABASE_URL)
-const db = drizzle({ client, schema })
+const { db } = getDb()
 
 const { data: user } = await readJson<{ data: EnrichedUser }>(`user-${userId}.json`)
 console.log(user)
