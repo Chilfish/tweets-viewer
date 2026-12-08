@@ -72,3 +72,5 @@ coverage/
 .mnemon/
 .commandcode/settings.json
 data/
+temp/devcheck/
+temp/twitter-archive/
