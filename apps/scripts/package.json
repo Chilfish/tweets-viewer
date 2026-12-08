@@ -9,9 +9,9 @@
     "test": "cross-env NODE_ENV=test vitest run"
   },
   "dependencies": {
-    "@chilfish/gallery-dl-instagram": "^0.3.0",
-    "@chilfish/tweet": "^0.2.1",
-    "@neondatabase/serverless": "^1.2.1",
+    "@chilfish/gallery-dl-instagram": "^0.3.1",
+    "@chilfish/tweet": "^0.2.2",
+    "@neondatabase/serverless": "^1.2.2",
     "aws4fetch": "^1.0.20",
     "commander": "^15.1.0",
     "drizzle-orm": "^0.45.4",
@@ -22,6 +22,6 @@
     "@tweets-viewer/shared": "workspace:*",
     "@tweets-viewer/tweet-types": "workspace:*",
     "@types/pg": "^8.23.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }

@@ -12,13 +12,13 @@
     "test:watch": "cross-env NODE_ENV=test vitest"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@tweets-viewer/shared": "workspace:*",
     "@tweets-viewer/tweet-types": "workspace:*",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
