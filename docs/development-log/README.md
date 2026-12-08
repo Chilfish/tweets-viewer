@@ -6,7 +6,7 @@
 
 | 日期 | 主题 |
 |---|---|
-| [2026-12-08](2026-12-08.md) | 调度脚本 `fetch.ps1` 改写成单文件 TypeScript `fetch.ts`：保留 104 收尾 / 129 中止 / 其它非 0 重试的退出码契约，参数改为命名选项 |
+| [2026-12-08](2026-12-08.md) | 调度脚本 `fetch.ps1` 改写成单文件 TypeScript `fetch.ts`：保留 104 收尾 / 129 中止 / 其它非 0 重试的退出码契约，参数改为命名选项；按 runbook 全量归档 Ria_Yakushiji，并修 `mergeData` 去重失效、`insertToDB` 本地代理缺失 |
 | [2026-11-24](2026-11-24.md) | 归档 API 的 Agent Skill 重构（入口换 TypeScript、`SKILL.md` 重写）；升级 devkit 0.2.0：`.env` → `.env.dev` / `.env.prod` 三层环境文件，抓取并发收敛到 `@chilfish/devkit/pipeline`，本机代理改 4445 |
 | [2026-11-23](2026-11-23.md) | 定时任务不再每日跑 IG（改为 `DAILY_INS` / Actions `ins` 复选框手动开启）；推文抓取改为用户级有界并发 + 进程级闸门，`SYNC_CONCURRENCY` 缺省 Key 数 × 2 |
 | [2026-11-22](2026-11-22.md) | IG 每日同步接上代理（issue #20–#22）：根因是 IG 拒绝数据中心出口，Cookie 并未过期；升级 `@chilfish/gallery-dl-instagram@0.3.0` 用 `createSDK({ proxy })`，新增 `IG_PROXY` 并回退 `TWEET_PROXY` |
