@@ -129,6 +129,9 @@ ins_posts: id(serial PK), post_id(UQ), username(FK→users.userName), created_at
 | `fetch.ts`（`apps/scripts/fetch.ts`）                          | 反复执行 `fetchTimeline.ts` 直到拉完：104 收尾、129 中止、其它非 0 重试                         |
 | `fukuoka/` + `fetchSearchFukuoka.ts`                           | 研究脚本，**不入库**                                                                            |
 
+> 给一个用户做全量归档的完整流程（时间线翻到底 → 时间窗搜索补历史 → 合并入库 → 排障）见
+> [`docs/engineering/twitter-archive-runbook.md`](docs/engineering/twitter-archive-runbook.md)。
+
 ### 环境变量（`env.server.ts` 单源 Zod 校验）
 
 环境文件分三层，全部不入库：`.env`（共用）→ `.env.dev`（`LOCAL=1` 时叠加）或 `.env.prod`（线上，`bun run deploy` 只读它）。后面的文件覆盖前面的，进程环境始终优先。

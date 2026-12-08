@@ -57,6 +57,7 @@ docs/
 | **改推文卡片 / 富媒体解析** | `features/tweet/README.md` + 对应卡片文档 | 轮播 / 投票 / Trending 的数据形状、解析与渲染 |
 | **改抓取请求 / transaction ID** | `features/tweet/transaction-id.md` + `@chilfish/tweet` | 外壳 cookie、候选页面、feature flags；本仓库 `packages/tweet-types` 仅保留归档类型 |
 | **改数据抓取 / 入库脚本** | `ARCHITECTURE.md` + `apps/scripts` | 数据流、mapping、Fukuoka 为研究脚本不入库 |
+| **抓一个新用户的全部推文** | `engineering/twitter-archive-runbook.md` | 先翻时间线到 404，再按时间窗搜索；游标、缓存与排障 |
 | **新增 Instagram 归档账号** | `engineering/ig-archive-onboarding.md` + `engineering/ig-cli.md` | 一条 `bun run ig ins add` 跑完抓取、下载、入库、对账 |
 | **本地跑抓取 / 入库** | `engineering/local-database.md` | 本机 Postgres + Neon `/sql` 代理 + SILO 对象存储，`LOCAL=1` 总开关 |
 | **部署 / 环境配置** | `engineering/release-checklist.md` + `example.env` | Vercel / Workers、环境变量、性能预算 |
@@ -130,7 +131,7 @@ bun run test:visual      # 视觉回归（本地可选）
 需求         docs/requirements/（PRD · user-stories · glossary）
 功能         docs/features/（tweet 富卡片：轮播 / 投票 / Trending / transaction-id）
 规划         docs/planning/（architecture ADR · backlog · roadmap）
-工程规范     docs/engineering/（code-style · writing-style · git-workflow · release-checklist）
+工程规范     docs/engineering/（code-style · writing-style · git-workflow · release-checklist · 抓取手册）
 UI 设计      docs/ui-design/（README · visual · patterns · feedback · interaction · components/GENERAL）
 反馈         docs/postmortem/ · docs/reviews/ · docs/development-log/
 存档         docs/archive/（git mv 已完成阶段计划，不主动读取）

@@ -106,6 +106,7 @@ bun --cwd packages/database db:migrate
 | `cli.ts`（`bun run ig`）                                       | IG 归档唯一入口：`ins add/export/media/import/sync/verify/upload`、`dev db/proxy/storage` |
 
 > IG 归档流程见 [`docs/engineering/ig-cli.md`](docs/engineering/ig-cli.md)；本地验证见 [`docs/engineering/local-database.md`](docs/engineering/local-database.md)。
+> 一个新用户的推文全量归档（时间线 → 时间窗搜索 → 入库）见 [`docs/engineering/twitter-archive-runbook.md`](docs/engineering/twitter-archive-runbook.md)。
 > IG→twitter 映射只认 `users.ins_username` 列，不再有常量表。
 
 > `fukuoka/` 与 `fetchSearchFukuoka.ts` 是研究脚本，**不入库**。
