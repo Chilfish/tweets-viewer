@@ -101,6 +101,7 @@ bun --cwd packages/database db:migrate
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `dailyUpdate.ts`                                               | 每日增量同步（Twitter + IG），由 GitHub Actions cron 调用；多地址时并发更新多个库         |
 | `fetch-tweet-daily.ts` / `fetchTimeline.ts` / `fetchSearch.ts` | 推文增量抓取                                                                              |
+| `fetch.ts`                                                     | 反复执行 `fetchTimeline.ts` 直到拉完：104 收尾、129 中止、其它非 0 重试                   |
 | `insertToDB.ts` / `mergeData.ts`                               | 本地 JSON 批量入库 / 合并                                                                 |
 | `cli.ts`（`bun run ig`）                                       | IG 归档唯一入口：`ins add/export/media/import/sync/verify/upload`、`dev db/proxy/storage` |
 

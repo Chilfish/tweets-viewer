@@ -126,6 +126,7 @@ ins_posts: id(serial PK), post_id(UQ), username(FK→users.userName), created_at
 | `cli.ts`（`bun run ig`）                                       | IG 归档唯一入口：`ins add/export/media/import/sync/verify/upload`、`dev db/proxy/storage`       |
 | `fetch-tweet-daily.ts` / `fetchTimeline.ts` / `fetchSearch.ts` | 推文增量抓取（`fetch-tweet-daily` 另刷新用户资料：粉丝/bio/推文数 → `users.jsonData`）          |
 | `insertToDB.ts` / `mergeData.ts`                               | 本地 JSON 批量入库 / 合并                                                                       |
+| `fetch.ts`（`apps/scripts/fetch.ts`）                          | 反复执行 `fetchTimeline.ts` 直到拉完：104 收尾、129 中止、其它非 0 重试                         |
 | `fukuoka/` + `fetchSearchFukuoka.ts`                           | 研究脚本，**不入库**                                                                            |
 
 ### 环境变量（`env.server.ts` 单源 Zod 校验）
